@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cerjay Gorres — Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF8F4;
+    --charcoal: #1C1C1C;
+    --accent: #C8A96E;
+    --accent-light: #F5EDD8;
+    --muted: #6B6760;
+    --border: #E8E4DC;
+    --white: #FFFFFF;
+    --green: #2D6A4F;
+    --green-light: #D8EDDF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.7; font-size: 16px; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(250,248,244,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--charcoal); letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 12px; color: var(--muted); text-decoration: none; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--charcoal); }
+  .hero { min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; overflow: hidden; }
+  .hero-left { padding: 6rem 4rem 6rem 5rem; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--green-light); color: var(--green); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 100px; margin-bottom: 2rem; width: fit-content; }
+  .hero-tag::before { content: ''; width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.08; font-weight: 700; color: var(--charcoal); letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .hero h1 span { color: var(--accent); font-style: italic; }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 420px; line-height: 1.75; margin-bottom: 2.5rem; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--charcoal); color: var(--white); padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-outline { border: 1.5px solid var(--border); color: var(--charcoal); padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; transition: border-color 0.2s, transform 0.15s; display: inline-block; background: transparent; }
+  .btn-outline:hover { border-color: var(--charcoal); transform: translateY(-1px); }
+  .hero-right { background: var(--charcoal); display: flex; align-items: center; justify-content: center; padding: 4rem; position: relative; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; width: 350px; height: 350px; border-radius: 50%; border: 1px solid rgba(200,169,110,0.2); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .hero-right::after { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; border: 1px solid rgba(200,169,110,0.08); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .hero-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(200,169,110,0.25); border-radius: 20px; padding: 2.5rem 2rem; width: 300px; position: relative; z-index: 2; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, #E8C98A 100%); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--charcoal); margin-bottom: 1.25rem; }
+  .hero-card h3 { font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .hero-card p { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px; text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); font-weight: 700; display: block; line-height: 1.1; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-top: 4px; }
+  section { padding: 6rem 5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.15; font-weight: 700; color: var(--charcoal); letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .section-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; line-height: 1.75; margin-bottom: 3.5rem; }
+  #services { background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card { border: 1px solid var(--border); border-radius: 16px; padding: 2rem; transition: border-color 0.2s, transform 0.2s; background: var(--white); position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform 0.3s; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .service-icon { width: 46px; height: 46px; background: var(--accent-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 1.3rem; }
+  .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--charcoal); }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .service-card ul { margin-top: 1rem; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .service-card ul li { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; }
+  .service-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  #results { background: var(--charcoal); }
+  #results .section-title { color: var(--white); }
+  #results .section-sub { color: rgba(255,255,255,0.5); }
+  #results .section-tag { color: var(--accent); }
+  .results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .result-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 2rem; transition: background 0.2s; }
+  .result-card:hover { background: rgba(255,255,255,0.07); }
+  .result-card blockquote { font-size: 1rem; color: rgba(255,255,255,0.8); font-style: italic; line-height: 1.8; margin-bottom: 1.5rem; border-left: 2px solid var(--accent); padding-left: 1rem; }
+  .result-meta { font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 500; }
+  .result-metric { background: rgba(200,169,110,0.12); border: 1px solid rgba(200,169,110,0.2); border-radius: 16px; padding: 2rem; display: flex; align-items: center; gap: 2rem; }
+  .metric-big { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 700; color: var(--accent); line-height: 1; flex-shrink: 0; }
+  .metric-desc { color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.7; }
+  #tools { background: var(--cream); }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tool-pill { background: var(--white); border: 1px solid var(--border); padding: 8px 18px; border-radius: 100px; font-size: 14px; font-weight: 500; color: var(--charcoal); transition: background 0.2s, border-color 0.2s; }
+  .tool-pill:hover { background: var(--accent-light); border-color: var(--accent); }
+  #process { background: var(--white); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+  .process-steps::before { content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 1px; background: var(--border); z-index: 0; }
+  .step { text-align: center; position: relative; z-index: 1; }
+  .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--cream); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--charcoal); margin: 0 auto 1.25rem; }
+  .step.active .step-num { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+  .step h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--charcoal); }
+  .step p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  #cta { background: var(--accent-light); border-top: 1px solid var(--border); text-align: center; padding: 7rem 5rem; }
+  #cta .section-title { max-width: 680px; margin: 0 auto 1rem; }
+  #cta .section-sub { margin: 0 auto 2.5rem; max-width: 520px; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .contact-strip { background: var(--charcoal); padding: 1.5rem 5rem; display: flex; justify-content: space-between; align-items: center; }
+  .contact-strip p { font-size: 13px; color: rgba(255,255,255,0.4); }
+  .contact-links { display: flex; gap: 24px; }
+  .contact-links a { font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .contact-links a:hover { color: var(--accent); }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .contact-strip { flex-direction: column; gap: 1rem; text-align: center; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    #cta { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Cerjay Gorres</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="hero-tag">Available for Work</div>
+    <h1>Your <span>operations</span> run themselves.<br>I make that happen.</h1>
+    <p class="hero-sub">I'm Cerjay — a Virtual Assistant who manages Meta Ads campaigns, P&L reporting, and executive operations for e-commerce brands. You grow; I handle the details.</p>
+    <div class="hero-ctas">
+      <a href="https://mail.google.com/mail/?view=cm&to=cerjay.gorres16@gmail.com" target="_blank" class="btn-primary">Work With Me →</a>
+      <a href="#services" class="btn-outline">See What I Do</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="avatar">CG</div>
+      <h3>Cerjay Gorres</h3>
+      <p>Virtual Assistant · E-Commerce Ops</p>
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="stat-num">70%+</span>
+          <span class="stat-label">EA Workload Covered</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">2</span>
+          <span class="stat-label">Multi-Region Markets</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">Daily</span>
+          <span class="stat-label">P&L Reporting</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">Fast</span>
+          <span class="stat-label">Response Time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <p class="section-tag">What I Offer</p>
+    <h2 class="section-title">The exact tasks slowing<br>you down — gone.</h2>
+    <p class="section-sub">I specialize in three high-impact areas that directly affect your revenue, visibility, and time. No fluff, no filler.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Financial Reporting & P&L</h3>
+        <p>Accurate, real-time financial tracking so you always know where your business stands.</p>
+        <ul>
+          <li>Daily & Monthly P&L reports</li>
+          <li>Sales data extraction from Shopify & Amazon</li>
+          <li>Multi-region data consolidation (Italy & US)</li>
+          <li>Spreadsheet management & formatting</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Paid Media Management</h3>
+        <p>Multi-regional Meta Ads campaigns that are managed consistently — no missed days, no budget waste.</p>
+        <ul>
+          <li>Facebook & TikTok Ads management</li>
+          <li>Multi-regional account operations</li>
+          <li>Campaign launch & daily monitoring</li>
+          <li>Performance tracking & reporting</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Executive & Admin Support</h3>
+        <p>Full-cycle administrative support so your senior team can focus on decisions, not tasks.</p>
+        <ul>
+          <li>End-to-end task coordination</li>
+          <li>Slack, ClickUp & Notion management</li>
+          <li>Operational continuity & follow-through</li>
+          <li>Independent work — no hand-holding needed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="section-inner">
+    <p class="section-tag">Why It Works</p>
+    <h2 class="section-title">Not just support. Real impact.</h2>
+    <p class="section-sub">I don't just complete tasks — I keep the business running at full speed, even when things get complex.</p>
+    <div class="results-grid">
+      <div class="result-metric">
+        <div class="metric-big">70%</div>
+        <p class="metric-desc">Of a senior Executive Assistant's full workload handled independently — without drop in quality or deadlines missed.</p>
+      </div>
+      <div class="result-metric">
+        <div class="metric-big">2x</div>
+        <p class="metric-desc">Multi-regional ad campaigns managed simultaneously across Italy and US markets — keeping operations clean and consistent.</p>
+      </div>
+      <div class="result-card" style="grid-column: 1 / -1;">
+        <blockquote>"I manage 70–80% of a senior Executive Assistant's full workload — including daily P&L tracking, Shopify and Amazon data extraction, and running Meta Ads campaigns across two markets. I treat every task like it's my own business."</blockquote>
+        <div class="result-meta">— Cerjay Gorres, on how he works</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="section-inner">
+    <p class="section-tag">Tech Stack</p>
+    <h2 class="section-title">Tools I use daily — fluently.</h2>
+    <p class="section-sub">No learning curve, no onboarding friction. I already know the platforms your business runs on.</p>
+    <div class="tools-grid">
+      <span class="tool-pill">Meta Ads Manager</span>
+      <span class="tool-pill">TikTok Ads</span>
+      <span class="tool-pill">Shopify</span>
+      <span class="tool-pill">Amazon Seller Central</span>
+      <span class="tool-pill">Google Sheets</span>
+      <span class="tool-pill">Google Workspace</span>
+      <span class="tool-pill">Slack</span>
+      <span class="tool-pill">ClickUp</span>
+      <span class="tool-pill">Notion</span>
+      <span class="tool-pill">Adobe Lightroom</span>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-inner">
+    <p class="section-tag">How We Work Together</p>
+    <h2 class="section-title">Simple. Structured. Stress-free.</h2>
+    <p class="section-sub" style="margin-bottom: 4rem;">From first message to full operations — here's how we get started.</p>
+    <div class="process-steps">
+      <div class="step active">
+        <div class="step-num">01</div>
+        <h4>Discovery Call</h4>
+        <p>We align on your business needs, tools, and the tasks you want off your plate.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Onboarding</h4>
+        <p>I get access to your platforms and we set up reporting, workflows, and communication cadence.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Full Execution</h4>
+        <p>I handle the work — independently, on time, and with zero micromanagement needed from you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Consistent Updates</h4>
+        <p>You get regular reports and Slack updates so you're always in the loop without being in the weeds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta" style="padding: 7rem 5rem;">
+  <div class="section-inner" style="text-align: center;">
+    <p class="section-tag" style="text-align: center;">Ready to Start?</p>
+    <h2 class="section-title">Stop doing everything yourself.</h2>
+    <p class="section-sub">If you run an e-commerce brand and need a reliable VA who actually shows up — let's talk. I'm ready to take things off your plate starting this week.</p>
+    <div class="cta-btns">
+      <a href="https://mail.google.com/mail/?view=cm&to=cerjay.gorres16@gmail.com" target="_blank" class="btn-primary">Email Me →</a>
+      <a href="https://wa.me/639853431862" target="_blank" class="btn-outline">Message on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="contact-strip">
+  <p>© 2026 Cerjay Gorres. Iligan City, Philippines.</p>
+  <div class="contact-links">
+    <a href="mailto:cerjay.gorres16@gmail.com">cerjay.gorres16@gmail.com</a>
+    <a href="tel:+639853431862">+63 985-343-1862</a>
+  </div>
+</div>
+
+</body>
+</html>
